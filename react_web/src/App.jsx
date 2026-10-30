@@ -14,7 +14,7 @@ import Ayurveda from './pages/Ayurveda';
 import SingleBlog from './pages/SingleBlog';
 import Product from './pages/product';
 import MoreInfo from './pages/moreinfo';
-import { catalogProducts, comboProducts } from './data/catalogData';
+import { catalogProducts, comboProducts, powderProducts } from './data/catalogData';
 
 const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://api.nivorgo.com';
 const images = ['/assets/1.webp', '/assets/2.webp', '/assets/3.webp', '/assets/4.webp', '/assets/5.webp'];
@@ -321,14 +321,15 @@ export function MainApp() {
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
   };
 
-  const addToBag = (product, selectedSize = '100ml') => {
+  const addToBag = (product, selectedSize = null) => {
+    const size = selectedSize || product.sizes?.[0]?.size || (product.category === 'powder' ? '100g' : '100ml');
     let price = product.price;
     let name = product.title || product.name;
     if (product.sizes) {
-      const sizeObj = product.sizes.find(s => s.size === selectedSize);
+      const sizeObj = product.sizes.find(s => s.size === size);
       if (sizeObj) {
         price = sizeObj.price;
-        name = `${name} (${selectedSize})`;
+        name = `${name} (${sizeObj.label || size})`;
       }
     }
     const newItem = { name, price };
@@ -559,7 +560,8 @@ export function MainApp() {
   };
   const openQuickView = (product, img) => {
     setQuickViewProduct({ ...product, img });
-    setQuickViewSize('100ml');
+    const defaultSize = product.sizes?.[0]?.size || (product.category === 'powder' ? '100g' : '100ml');
+    setQuickViewSize(defaultSize);
 
     // Use setTimeout to ensure React has updated the state and DOM
     setTimeout(() => {
@@ -592,6 +594,7 @@ export function MainApp() {
           <Home
             products={products}
             comboProducts={comboProducts}
+            powderProducts={powderProducts}
             addToBag={addToBag}
             openQuickView={openQuickView}
             formatPrice={formatPrice}
@@ -605,6 +608,7 @@ export function MainApp() {
           <Product
             products={products}
             comboProducts={comboProducts}
+            powderProducts={powderProducts}
             addToBag={addToBag}
             openQuickView={openQuickView}
             formatPrice={formatPrice}
@@ -613,6 +617,7 @@ export function MainApp() {
         } />
         <Route path="/moreinfo/:id" element={<MoreInfo
           products={products}
+          powderProducts={powderProducts}
           addToBag={addToBag}
           openQuickView={openQuickView}
           formatPrice={formatPrice}

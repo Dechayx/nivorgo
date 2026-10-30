@@ -1,16 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { catalogProducts } from '../data/catalogData';
+import { catalogProducts, powderProducts } from '../data/catalogData';
 
-const MoreInfo = ({ products, addToBag, openQuickView, formatPrice, images }) => {
+const MoreInfo = ({ products, powderProducts: powderProductsProp, addToBag, openQuickView, formatPrice, images }) => {
     const { id } = useParams();
-    const product = catalogProducts.find(p => p.id === id);
+    const product = catalogProducts.find(p => p.id === id) || powderProducts.find(p => p.id === id);
     const [mainImage, setMainImage] = useState(product?.img || '');
-    const [selectedSize, setSelectedSize] = useState('100ml');
+    const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0]?.size || (product?.category === 'powder' ? '100g' : '100ml'));
 
     useEffect(() => {
         window.scrollTo(0, 0);
-        if (product) setMainImage(product.img);
+        if (product) {
+            setMainImage(product.img);
+            if (product.sizes && product.sizes.length > 0) {
+                setSelectedSize(product.sizes[0].size);
+            }
+        }
     }, [product]);
 
     if (!product) {
@@ -75,7 +80,16 @@ const MoreInfo = ({ products, addToBag, openQuickView, formatPrice, images }) =>
                     {/* Right: Pricing & Meta */}
                     <div className="col-lg-5">
                         <div className="product-summary-panel">
-                            <span className="badge bg-success-subtle text-success border border-success mb-2 px-3">PREMIUM THERAPY</span>
+                            <div className="d-flex align-items-center gap-2 mb-2">
+                                <span className="badge bg-success-subtle text-success border border-success px-3">
+                                    {product.category === 'powder' ? '100% PURE BOTANICAL' : 'PREMIUM THERAPY'}
+                                </span>
+                                {(activeSizeObj?.sku || product.sku) && (
+                                    <span className="badge bg-light text-muted border small">
+                                        SKU: {activeSizeObj?.sku || product.sku}
+                                    </span>
+                                )}
+                            </div>
                             <h1 className="font-serif h1 mb-1">{product.title}</h1>
                             <p className="text-muted mb-4">{product.tagline}</p>
 
@@ -88,15 +102,19 @@ const MoreInfo = ({ products, addToBag, openQuickView, formatPrice, images }) =>
                                 <div className="d-flex align-items-baseline gap-3">
                                     <h1 className="display-6 fw-bold mb-0">{formatPrice(price)}</h1>
                                     <span className="text-muted text-decoration-line-through">{formatPrice(mrp)}</span>
-                                    <span className="text-success fw-bold">({discount}% OFF)</span>
+                                    <span className="text-success fw-bold">
+                                        ({activeSizeObj?.discountRate || `${discount}% OFF`})
+                                    </span>
                                 </div>
-                                <p className="text-muted small mt-1">Inclusive of all taxes & Courier</p>
+                                <p className="text-muted small mt-1">Inclusive of all taxes & Free Express Shipping</p>
                             </div>
 
                             {/* Dropdown Menu for sizes */}
                             {product.sizes && (
                                 <div className="mb-4">
-                                    <label className="form-label small fw-bold text-uppercase" style={{ letterSpacing: '1px' }}>Size Selection:</label>
+                                    <label className="form-label small fw-bold text-uppercase" style={{ letterSpacing: '1px' }}>
+                                        {product.category === 'powder' ? 'Pack Option / Size:' : 'Size Selection:'}
+                                    </label>
                                     <select 
                                         className="form-select premium-select mb-2" 
                                         value={selectedSize} 
@@ -104,7 +122,9 @@ const MoreInfo = ({ products, addToBag, openQuickView, formatPrice, images }) =>
                                         style={{ borderRadius: '0', border: '1px solid #ccc', padding: '12px' }}
                                     >
                                         {product.sizes.map((s, idx) => (
-                                            <option key={idx} value={s.size}>{s.size}</option>
+                                            <option key={idx} value={s.size}>
+                                                {s.label || s.size} — {formatPrice(s.price)}
+                                            </option>
                                         ))}
                                     </select>
                                     {inventory !== null && (
@@ -189,7 +209,11 @@ const MoreInfo = ({ products, addToBag, openQuickView, formatPrice, images }) =>
                                                 </div>
                                             ))}
                                         </div>
-                                        <p className="small text-muted mt-3 italic">*Formulated with 24+ synergistic natural herbs.</p>
+                                        <p className="small text-muted mt-3 italic">
+                                            {product.category === 'powder' 
+                                                ? '*100% pure single-origin botanical, micro-sifted with zero additives, preservatives, or chemical fillers.' 
+                                                : '*Formulated with 24+ synergistic natural herbs.'}
+                                        </p>
                                     </div>
                                 </div>
 

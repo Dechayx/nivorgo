@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import ComboCard from '../components/ComboCard';
+import LaunchPopupModal from '../components/LaunchPopupModal';
 
 const testimonials = [
   "/assets/testimonials/23.png",
@@ -40,7 +41,7 @@ const renderStars = (rating) => {
 };
 
 
-const Home = ({ products, comboProducts = [], addToBag, openQuickView, formatPrice, images }) => {
+const Home = ({ products, comboProducts = [], powderProducts = [], addToBag, openQuickView, formatPrice, images }) => {
     const [selectedTestimonial, setSelectedTestimonial] = React.useState(null);
     const marqueeRef = React.useRef(null);
 
@@ -133,6 +134,9 @@ const Home = ({ products, comboProducts = [], addToBag, openQuickView, formatPri
                 </div>
             </section>
 
+            {/* Launch Popup Announcement Modal */}
+            <LaunchPopupModal />
+
             {/* Products */}
             <section id="products" className="section-products">
                 <div className="container">
@@ -150,7 +154,7 @@ const Home = ({ products, comboProducts = [], addToBag, openQuickView, formatPri
                             }}
                             loop={true}
                         >
-                            {[...products, ...comboProducts].map((p, i) => {
+                            {[...products, ...powderProducts.map(p => ({ ...p, name: p.title })), ...comboProducts].map((p, i) => {
                                 const isCombo = p.products !== undefined;
                                 const imgUrl = p.img ? `/assets/${p.img}` : images[i % images.length];
                                 return (
@@ -169,6 +173,9 @@ const Home = ({ products, comboProducts = [], addToBag, openQuickView, formatPri
                                                         <div className="discount-badge-overlay">
                                                             {Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF
                                                         </div>
+                                                    )}
+                                                    {p.category === 'powder' && (
+                                                        <div className="powder-type-badge">POWDER</div>
                                                     )}
                                                     <img src={imgUrl} alt={p.name} className="main-img" loading="lazy" />
                                                     <div className="product-actions">
@@ -192,7 +199,7 @@ const Home = ({ products, comboProducts = [], addToBag, openQuickView, formatPri
                                                             {p.name}
                                                         </Link>
                                                     </h3>
-                                                    <div className="d-flex justify-content-center align-items-center gap-2">
+                                                    <div className="product-pricing-row d-flex justify-content-center align-items-center gap-2">
                                                         {p.mrp && (
                                                             <>
                                                                 <span className="text-muted text-decoration-line-through" style={{ fontSize: '0.85rem' }}>{formatPrice(p.mrp)}</span>
