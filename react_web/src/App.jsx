@@ -159,6 +159,8 @@ const Footer = ({ contactData, setContactData, handleContactSubmit }) => (
               <img src="/assets/image copy 2.png" alt="LinkedIn" className="footer-icon-img" />
             </a>
             <a href="#" className="text-muted small text-decoration-none">Privacy Policy</a>
+            <a href="https://api.nivorgo.com/return-policy" target="_blank" rel="noopener noreferrer" className="text-muted small text-decoration-none ms-2">Return Policy</a>
+
           </div>
         </div>
       </div>
@@ -736,13 +738,13 @@ export function MainApp() {
                           <span className="text-muted text-decoration-line-through small">{formatPrice(displayedMrp)}</span>
                         )}
                       </div>
-                      
+
                       {quickViewProduct.sizes && (
                         <div className="mb-4">
                           <label className="form-label small fw-bold text-uppercase" style={{ letterSpacing: '1px' }}>Size Selection:</label>
-                          <select 
-                            className="form-select premium-select mb-2" 
-                            value={quickViewSize} 
+                          <select
+                            className="form-select premium-select mb-2"
+                            value={quickViewSize}
                             onChange={(e) => setQuickViewSize(e.target.value)}
                             style={{ borderRadius: '0', border: '1px solid #ccc', padding: '10px' }}
                           >

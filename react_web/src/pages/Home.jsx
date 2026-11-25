@@ -5,7 +5,6 @@ import { Pagination, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import ComboCard from '../components/ComboCard';
 import LaunchPopupModal from '../components/LaunchPopupModal';
 
 const testimonials = [
@@ -154,64 +153,54 @@ const Home = ({ products, comboProducts = [], powderProducts = [], addToBag, ope
                             }}
                             loop={true}
                         >
-                            {[...products, ...powderProducts.map(p => ({ ...p, name: p.title })), ...comboProducts].map((p, i) => {
-                                const isCombo = p.products !== undefined;
+                            {[...products, ...powderProducts.map(p => ({ ...p, name: p.title }))].map((p, i) => {
                                 const imgUrl = p.img ? `/assets/${p.img}` : images[i % images.length];
                                 return (
                                     <SwiperSlide key={i}>
-                                        {isCombo ? (
-                                            <ComboCard
-                                                combo={p}
-                                                addToBag={addToBag}
-                                                openQuickView={openQuickView}
-                                                formatPrice={formatPrice}
-                                            />
-                                        ) : (
-                                            <div className="product-card">
-                                                <div className="product-image-wrapper">
-                                                    {p.mrp && p.price && (
-                                                        <div className="discount-badge-overlay">
-                                                            {Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF
-                                                        </div>
-                                                    )}
-                                                    {p.category === 'powder' && (
-                                                        <div className="powder-type-badge">POWDER</div>
-                                                    )}
-                                                    <img src={imgUrl} alt={p.name} className="main-img" loading="lazy" />
-                                                    <div className="product-actions">
-                                                        <button
-                                                            className="action-btn quick-view-btn"
-                                                            onClick={() => openQuickView(p, imgUrl)}
-                                                        >
-                                                            Quick View
-                                                        </button>
-                                                        <button
-                                                            className="action-btn cart-btn"
-                                                            onClick={() => addToBag(p)}
-                                                        >
-                                                            Add to Cart
-                                                        </button>
+                                        <div className="product-card">
+                                            <div className="product-image-wrapper">
+                                                {p.mrp && p.price && (
+                                                    <div className="discount-badge-overlay">
+                                                        {Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF
                                                     </div>
-                                                </div>
-                                                <div className="product-info">
-                                                    <h3 className="font-serif">
-                                                        <Link to={`/moreinfo/${p.id}`} className="text-decoration-none text-dark">
-                                                            {p.name}
-                                                        </Link>
-                                                    </h3>
-                                                    <div className="product-pricing-row d-flex justify-content-center align-items-center gap-2">
-                                                        {p.mrp && (
-                                                            <>
-                                                                <span className="text-muted text-decoration-line-through" style={{ fontSize: '0.85rem' }}>{formatPrice(p.mrp)}</span>
-                                                                <span className="text-success fw-bold small">({Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF)</span>
-                                                            </>
-                                                        )}
-                                                        <p className="price-tag mb-0">{formatPrice(p.price)}</p>
-                                                    </div>
-                                                    <p className="product-card-desc">{p.desc}</p>
+                                                )}
+                                                {p.category === 'powder' && (
+                                                    <div className="powder-type-badge">POWDER</div>
+                                                )}
+                                                <img src={imgUrl} alt={p.name} className="main-img" loading="lazy" />
+                                                <div className="product-actions">
+                                                    <button
+                                                        className="action-btn quick-view-btn"
+                                                        onClick={() => openQuickView(p, imgUrl)}
+                                                    >
+                                                        Quick View
+                                                    </button>
+                                                    <button
+                                                        className="action-btn cart-btn"
+                                                        onClick={() => addToBag(p)}
+                                                    >
+                                                        Add to Cart
+                                                    </button>
                                                 </div>
                                             </div>
-                                        )}
+                                            <div className="product-info">
+                                                <h3 className="font-serif">
+                                                    <Link to={`/moreinfo/${p.id}`} className="text-decoration-none text-dark">
+                                                        {p.name}
+                                                    </Link>
+                                                </h3>
+                                                <div className="product-pricing-row d-flex justify-content-center align-items-center gap-2">
+                                                    {p.mrp && (
+                                                        <>
+                                                            <span className="text-muted text-decoration-line-through" style={{ fontSize: '0.85rem' }}>{formatPrice(p.mrp)}</span>
+                                                            <span className="text-success fw-bold small">({Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF)</span>
+                                                        </>
+                                                    )}
+                                                    <p className="price-tag mb-0">{formatPrice(p.price)}</p>
+                                                </div>
+                                                <p className="product-card-desc">{p.desc}</p>
+                                            </div>
+                                        </div>
                                     </SwiperSlide>
                                 );
                             })}

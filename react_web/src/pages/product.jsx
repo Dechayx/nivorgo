@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import AOS from 'aos';
 import { Link, useLocation } from 'react-router-dom';
-import ComboCard from '../components/ComboCard';
 
-const Product = ({ products, comboProducts = [], powderProducts = [], addToBag, openQuickView, formatPrice, images }) => {
+const Product = ({ products, powderProducts = [], addToBag, openQuickView, formatPrice, images }) => {
     const location = useLocation();
     const queryTab = new URLSearchParams(location.search).get('tab');
-    const [activeTab, setActiveTab] = useState(queryTab === 'powders' ? 'powders' : (queryTab === 'combos' ? 'combos' : 'oils'));
+    const [activeTab, setActiveTab] = useState(queryTab === 'powders' ? 'powders' : 'oils');
 
     useEffect(() => {
         AOS.init({ duration: 1000, easing: 'ease-in-out', once: true });
@@ -19,7 +18,6 @@ const Product = ({ products, comboProducts = [], powderProducts = [], addToBag, 
     const tabs = [
         { key: 'oils', label: 'Therapy Oils', icon: '💧' },
         { key: 'powders', label: 'Herbal Powders', icon: '🌿' },
-        { key: 'combos', label: 'Value Combos', icon: '🎁' },
     ];
 
     return (
@@ -159,19 +157,6 @@ const Product = ({ products, comboProducts = [], powderProducts = [], addToBag, 
                                 </div>
                             ))}
                         </>
-                    ) : (
-                        <div className="row g-5 justify-content-center">
-                            {comboProducts.map((combo, i) => (
-                                <div key={i} className="col-md-6 col-lg-5">
-                                    <ComboCard
-                                        combo={combo}
-                                        addToBag={addToBag}
-                                        openQuickView={openQuickView}
-                                        formatPrice={formatPrice}
-                                    />
-                                </div>
-                            ))}
-                        </div>
                     )}
                 </div>
             </section>

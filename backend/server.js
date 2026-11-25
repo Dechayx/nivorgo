@@ -414,7 +414,237 @@ app.post('/api/admin/orders/clear-all', async (req, res) => {
     } catch (err) { res.status(500).json({ message: "Clear all failed" }); }
 });
 
-// 8. Dynamic sitemap.xml
+// 8. Return Policy Page
+app.get('/return-policy', (req, res) => {
+    res.setHeader('Content-Type', 'text/html');
+    res.status(200).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return Policy – Nivorgo Ayurveda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #F9F7F2;
+      color: #3D3D3D;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Navbar ---- */
+    .nav-bar {
+      background-color: #4A5D45;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-bar a { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+    .nav-bar .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #F9F7F2;
+      letter-spacing: 3px;
+    }
+
+    /* ---- Hero strip ---- */
+    .hero-strip {
+      background: linear-gradient(135deg, #4A5D45 0%, #6B7F65 100%);
+      padding: 60px 40px 50px;
+      text-align: center;
+    }
+    .hero-strip .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #C8B8A2;
+      border: 1px solid rgba(200,184,162,0.4);
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .hero-strip h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 500;
+      color: #F9F7F2;
+      margin-bottom: 10px;
+    }
+    .hero-strip p {
+      color: rgba(249,247,242,0.75);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ---- Content ---- */
+    .content {
+      flex: 1;
+      max-width: 820px;
+      margin: 60px auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .policy-card {
+      background: #fff;
+      border-radius: 2px;
+      border-left: 4px solid #4A5D45;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 20px rgba(74,93,69,0.07);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .policy-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(74,93,69,0.12);
+    }
+
+    .policy-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .policy-body { flex: 1; }
+
+    .policy-num {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #B4846C;
+      margin-bottom: 6px;
+    }
+    .policy-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #4A5D45;
+      margin-bottom: 10px;
+    }
+    .policy-text {
+      font-size: 0.95rem;
+      color: #5A5A5A;
+      line-height: 1.8;
+    }
+
+    /* ---- Note box ---- */
+    .note-box {
+      background: rgba(74,93,69,0.06);
+      border: 1px solid rgba(74,93,69,0.18);
+      border-radius: 2px;
+      padding: 22px 28px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #4A5D45;
+      line-height: 1.7;
+    }
+    .note-box strong { font-weight: 600; }
+
+    /* ---- Footer ---- */
+    footer {
+      background-color: #2E3A2A;
+      padding: 24px 40px;
+      text-align: center;
+      color: rgba(249,247,242,0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+    footer a {
+      color: rgba(249,247,242,0.65);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    footer a:hover { color: #F9F7F2; }
+
+    @media (max-width: 600px) {
+      .nav-bar { padding: 14px 20px; }
+      .hero-strip { padding: 40px 20px 36px; }
+      .content { margin: 36px auto; }
+      .policy-card { flex-direction: column; gap: 12px; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="nav-bar">
+    <a href="https://nivorgo.com">
+      <span class="brand-name">NIVORGO</span>
+    </a>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-strip">
+    <div class="tag">Customer Care</div>
+    <h1>Return Policy</h1>
+    <p>We stand behind the quality of every bottle. Here's how we make it right.</p>
+  </div>
+
+  <!-- Policies -->
+  <div class="content">
+
+    <div class="policy-card">
+      <div class="policy-icon">📦</div>
+      <div class="policy-body">
+        <div class="policy-num">Policy 01</div>
+        <div class="policy-title">Seven-Day Return Window</div>
+        <p class="policy-text">Unopened products can be returned within <strong>seven days of delivery</strong> for a full refund. We want you to feel completely confident in every purchase.</p>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🌿</div>
+      <div class="policy-body">
+        <div class="policy-num">Policy 02</div>
+        <div class="policy-title">Original Packaging &amp; Hygiene Standards</div>
+        <p class="policy-text">To ensure hygiene and safety, items must be in their <strong>original packaging with seals intact</strong>. We unfortunately cannot accept used or opened products.</p>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🔔</div>
+      <div class="policy-body">
+        <div class="policy-num">Policy 03</div>
+        <div class="policy-title">Damaged or Defective Orders</div>
+        <p class="policy-text">If your order arrives damaged or defective, please <strong>notify us within twenty-four hours</strong> with supporting details so we can resolve the issue promptly.</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>Need help?</strong> Reach our customer care team at
+      <a href="mailto:nivorgo@gmail.com" style="color:#4A5D45;font-weight:600;">nivorgo@gmail.com</a>
+      or call <strong>+91 98332 89760</strong>. We typically respond within one business day.
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 NIVORGO. All Rights Reserved. &nbsp;|&nbsp;
+      <a href="https://nivorgo.com">Home</a>
+      <a href="https://nivorgo.com/#contact">Contact Us</a>
+    </p>
+  </footer>
+
+</body>
+</html>`);
+});
+
+// 9. Dynamic sitemap.xml
 app.get('/sitemap.xml', (req, res) => {
     const domain = 'https://nivorgo.com';
     const today = new Date().toISOString().split('T')[0];
