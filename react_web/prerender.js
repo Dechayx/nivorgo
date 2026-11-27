@@ -32,6 +32,8 @@ async function main() {
     '/about',
     '/why-ayurveda',
     '/products',
+    '/return-policy',
+    '/return-policy',
     ...catalogProducts.map(p => `/moreinfo/${p.id}`),
     ...blogArticles.map(b => `/blog/${b.id}`)
   ];

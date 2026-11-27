@@ -14,6 +14,7 @@ import Ayurveda from './pages/Ayurveda';
 import SingleBlog from './pages/SingleBlog';
 import Product from './pages/product';
 import MoreInfo from './pages/moreinfo';
+import ReturnPolicy from './pages/ReturnPolicy';
 import { catalogProducts, comboProducts, powderProducts } from './data/catalogData';
 
 const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://api.nivorgo.com';
@@ -159,7 +160,7 @@ const Footer = ({ contactData, setContactData, handleContactSubmit }) => (
               <img src="/assets/image copy 2.png" alt="LinkedIn" className="footer-icon-img" />
             </a>
             <a href="#" className="text-muted small text-decoration-none">Privacy Policy</a>
-            <a href={`${apiBase}/return-policy`} target="_blank" rel="noopener noreferrer" className="text-muted small text-decoration-none ms-2">Return Policy</a>
+            <Link to="/return-policy" className="text-muted small text-decoration-none ms-2">Return Policy</Link>
 
           </div>
         </div>
@@ -605,6 +606,7 @@ export function MainApp() {
         } />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/why-ayurveda" element={<Ayurveda />} />
+        <Route path="/return-policy" element={<ReturnPolicy />} />
         <Route path="/blog/:id" element={<SingleBlog />} />
         <Route path="/products" element={
           <Product
