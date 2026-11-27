@@ -55,3 +55,4 @@ CREATE POLICY "Service role bypass users"
 CREATE POLICY "Service role bypass orders"
   ON public.orders
   USING (auth.role() = 'service_role');
+

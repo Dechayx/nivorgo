@@ -157,7 +157,7 @@ const Product = ({ products, powderProducts = [], addToBag, openQuickView, forma
                                 </div>
                             ))}
                         </>
-                    )}
+                    ) : null}
                 </div>
             </section>
 

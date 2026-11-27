@@ -159,7 +159,7 @@ const Footer = ({ contactData, setContactData, handleContactSubmit }) => (
               <img src="/assets/image copy 2.png" alt="LinkedIn" className="footer-icon-img" />
             </a>
             <a href="#" className="text-muted small text-decoration-none">Privacy Policy</a>
-            <a href="https://api.nivorgo.com/return-policy" target="_blank" rel="noopener noreferrer" className="text-muted small text-decoration-none ms-2">Return Policy</a>
+            <a href={`${apiBase}/return-policy`} target="_blank" rel="noopener noreferrer" className="text-muted small text-decoration-none ms-2">Return Policy</a>
 
           </div>
         </div>
