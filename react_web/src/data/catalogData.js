@@ -351,6 +351,201 @@ export const powderProducts = [
         ],
         usage: 'Mix with aloe vera gel, coconut milk, or plain water to form a rich paste. Apply from roots to hair tips. Leave for 30-45 minutes before washing off with a gentle herbal wash.',
         category: 'powder'
+    },
+    {
+        id: 'bhringraj-powder',
+        sku: 'NIV-BHR-100',
+        img: 'bhringraj_powder.webp',
+        gallery: ['bhringraj_powder.webp'],
+        title: 'Bhringraj Powder',
+        fullName: 'NIVORGO Pure Bhringraj Powder for Hair - 100g',
+        tagline: 'The King of Herbs for Dandruff-Free, Dense & Youthful Hair',
+        price: 229,
+        mrp: 399,
+        discountRate: '42.61%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 229, mrp: 399, sku: 'NIV-BHR-100', discountRate: '42.61%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 399, mrp: 798, sku: 'NIV-BHR-P2', discountRate: '50.00%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 549, mrp: 897, sku: 'NIV-BHR-P3', discountRate: '38.80%' }
+        ],
+        desc: 'Elevate your hair care ritual with NIVORGO 100% Pure Bhringraj Powder. Made from single-origin raw bhringraj herbs, this fine botanical powder is designed for traditional Ayurvedic-inspired scalp and hair-care routines, with no chemical additives or hidden fillers.',
+        longDesc: 'Elevate your hair care ritual with NIVORGO 100% Pure Bhringraj Powder. Made from single-origin raw bhringraj herbs, this fine botanical powder is designed to support traditional Ayurvedic-inspired scalp and hair-care routines. With no chemical additives or hidden fillers, it provides pure botanical nourishment for your hair.',
+        ingredients: ['Eclipta prostrata (Bhringraj)'],
+        ingredientsDetails: [
+            { name: 'Bhringraj Leaf', benefit: 'Single-origin raw botanical powder, with no hidden fillers or chemical additives.' }
+        ],
+        benefits: [
+            'Traditionally used to soothe dry scalp, combat dandruff, and support scalp health.',
+            'A time-honored herb used in hair-care rituals to nourish follicles and support fuller-looking hair.',
+            'Helps nourish hair roots and strengthen strands as part of a regular hair-care routine.',
+            'Traditionally valued for supporting shine, strength, and natural-looking hair color.',
+            'Bhringraj is traditionally used in hair-care rituals intended to help delay the appearance of premature greying.'
+        ],
+        category: 'powder'
+    },
+    {
+        id: 'curry-leaves-powder',
+        sku: 'NIV-CUR-100',
+        img: 'curry_leaves_powder.webp',
+        gallery: ['curry_leaves_powder.webp'],
+        title: 'Curry Leaves Powder',
+        fullName: 'NIVORGO Pure Curry Leaves Powder for Hair - 100g',
+        tagline: 'The Nutrient-Rich Elixir for Thick, Shiny & Greying-Free Hair',
+        price: 229,
+        mrp: 399,
+        discountRate: '42.61%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 229, mrp: 399, sku: 'NIV-CUR-100', discountRate: '42.61%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 399, mrp: 798, sku: 'NIV-CUR-P2', discountRate: '50.00%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 549, mrp: 897, sku: 'NIV-CUR-P3', discountRate: '38.80%' }
+        ],
+        desc: 'Incorporate traditional herbal goodness into your hair care routine with NIVORGO 100% Pure Curry Leaves Powder. Made from pure, raw curry leaves with nothing extra added, this versatile botanical powder is ideal for traditional hair-care preparations and DIY hair masks.',
+        longDesc: 'Incorporate traditional herbal goodness into your hair care routine with NIVORGO 100% Pure Curry Leaves Powder. Made from pure, raw curry leaves with nothing extra added, this versatile botanical powder is ideal for traditional hair-care preparations and nourishing DIY hair masks. Experience unadulterated plant-based care.',
+        ingredients: ['Murraya koenigii (Curry Leaves)'],
+        ingredientsDetails: [
+            { name: 'Curry Leaves', benefit: 'Pure, raw curry leaves with nothing extra added.' }
+        ],
+        benefits: [
+            'Curry leaves are rich in antioxidants, vitamin C, and iron, and are traditionally used to nourish hair roots.',
+            'Nutrients in curry leaves help nourish the scalp and support healthy-looking hair.',
+            'Amino acids in curry leaves help support stronger hair shafts and natural shine.',
+            'Traditionally used in hair-care routines to help maintain natural-looking hair color.',
+            'Their antifungal and antibacterial properties are traditionally valued in scalp-care routines.',
+            'Curry leaves contain beta-carotene, proteins, and alkaloids, and are used in routines for thinning hair.',
+            'Helps leave hair feeling smooth and shiny as part of a conditioning mask.'
+        ],
+        category: 'powder'
+    },
+    {
+        id: 'shikakai-powder',
+        sku: 'NIV-SHI-100',
+        img: 'shikakai_powder.webp',
+        gallery: ['shikakai_powder.webp'],
+        title: 'Shikakai Powder',
+        fullName: 'NIVORGO Pure Shikakai Powder for Hair - 100g',
+        tagline: 'The Natural Hair Cleanser & Strengthener',
+        price: 179,
+        mrp: 299,
+        discountRate: '40.13%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 179, mrp: 299, sku: 'NIV-SHI-100', discountRate: '40.13%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 329, mrp: 598, sku: 'NIV-SHI-P2', discountRate: '44.98%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 449, mrp: 597, sku: 'NIV-SHI-P3', discountRate: '24.79%' }
+        ],
+        desc: 'Embrace traditional hair cleansing with NIVORGO 100% Pure Shikakai Powder. Crafted from pure, raw shikakai pods, this single-ingredient botanical powder is designed for gentle, natural hair-wash routines, with no synthetic surfactants, chemical foaming agents, or added fragrances.',
+        longDesc: 'Embrace traditional hair cleansing with NIVORGO 100% Pure Shikakai Powder. Crafted from pure, raw shikakai pods, this single-ingredient botanical powder is designed for gentle, natural hair-wash routines. It is free from synthetic surfactants, chemical foaming agents, and added fragrances.',
+        ingredients: ['Senegalia rugata (Shikakai Pods)'],
+        ingredientsDetails: [
+            { name: 'Shikakai Pods', benefit: 'Pure, raw pods containing naturally occurring saponins for traditional hair cleansing.' }
+        ],
+        benefits: [
+            'Vitamins A, C, D, E, and K help nourish the scalp.',
+            'Gently cleanses dirt and excess oil without stripping the hair of its natural moisture.',
+            'Natural saponins cleanse the scalp and are traditionally used to help prevent dandruff.',
+            'Traditionally used to soothe an itchy scalp and reduce irritation.',
+            'Supports stronger-feeling roots and healthier-looking strands.',
+            'Helps maintain the hair’s natural color and detangles for soft, manageable hair.',
+            'Helps smooth hair and reduce the appearance of split ends.'
+        ],
+        category: 'powder'
+    },
+    {
+        id: 'reetha-powder',
+        sku: 'NIV-REE-100',
+        img: 'reetha_powder.webp',
+        gallery: ['reetha_powder.webp'],
+        title: 'Reetha Powder',
+        fullName: 'NIVORGO Pure Reetha Powder for Hair - 100g',
+        tagline: 'The Gentle Natural Hair Cleanser & Protector',
+        price: 179,
+        mrp: 299,
+        discountRate: '40.13%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 179, mrp: 299, sku: 'NIV-REE-100', discountRate: '40.13%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 329, mrp: 598, sku: 'NIV-REE-P2', discountRate: '44.98%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 449, mrp: 597, sku: 'NIV-REE-P3', discountRate: '24.79%' }
+        ],
+        desc: 'Experience traditional botanical cleansing with NIVORGO 100% Pure Reetha Powder. Made from single-ingredient soapnuts, this fine raw powder is ideal for external hair-cleansing preparations, with no added fillers or artificial fragrances.',
+        longDesc: 'Experience traditional botanical cleansing with NIVORGO 100% Pure Reetha Powder. Made from single-ingredient soapnuts, this fine raw powder is ideal for traditional external hair-cleansing preparations. Enjoy a natural cleansing ritual with no added fillers or artificial fragrances.',
+        ingredients: ['Sapindus mukorossi (Soapnut)'],
+        ingredientsDetails: [
+            { name: 'Soapnut', benefit: 'Single-ingredient raw powder containing naturally occurring saponins.' }
+        ],
+        benefits: [
+            'Natural saponins create a mild lather to cleanse hair without stripping its natural oils.',
+            'Traditionally valued for antibacterial and antifungal properties in scalp-care routines.',
+            'Helps leave hair feeling stronger and fuller as part of a regular care routine.',
+            'Adds a natural-looking shine and softness for smooth, manageable hair.',
+            'Supports a balanced, nourished-feeling scalp.',
+            'Acts as a natural conditioner to help reduce frizz and the appearance of split ends.',
+            'A gentle botanical cleanser for regular hair-care routines.'
+        ],
+        category: 'powder'
+    },
+    {
+        id: 'neem-powder',
+        sku: 'NIV-NEM-100',
+        img: 'neem_powder.webp',
+        gallery: ['neem_powder.webp'],
+        title: 'Neem Powder',
+        fullName: 'NIVORGO Pure Neem Powder for Hair Care - 100g',
+        tagline: 'The Scalp Purifier & Natural Hair Protector',
+        price: 179,
+        mrp: 299,
+        discountRate: '40.13%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 179, mrp: 299, sku: 'NIV-NEM-100', discountRate: '40.13%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 329, mrp: 598, sku: 'NIV-NEM-P2', discountRate: '44.98%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 449, mrp: 597, sku: 'NIV-NEM-P3', discountRate: '24.79%' }
+        ],
+        desc: 'Incorporate straightforward botanical care into your routine with NIVORGO 100% Pure Neem Powder. Sourced from raw neem leaves, this single-ingredient powder is crafted for purifying external hair-care preparations and masks, with no added colors or fragrances.',
+        longDesc: 'Incorporate straightforward botanical care into your routine with NIVORGO 100% Pure Neem Powder. Sourced from raw neem leaves, this single-ingredient powder is crafted for purifying external hair-care preparations and masks. Enjoy clean, uncompromised herbal care with no added colors or fragrances.',
+        ingredients: ['Azadirachta indica (Neem Leaf)'],
+        ingredientsDetails: [
+            { name: 'Neem Leaves', benefit: 'Raw neem leaves in a single-ingredient botanical powder.' }
+        ],
+        benefits: [
+            'Neem is traditionally used to help keep the scalp clean.',
+            'Traditionally valued in scalp-care routines to soothe irritation and itchiness.',
+            'Its antifungal and antioxidant properties are used in routines for dandruff and scalp buildup.',
+            'Supports a clean-feeling scalp and stronger-feeling roots.',
+            'Traditionally used to help maintain natural-looking hair color.',
+            'Leaves strands feeling softer and more resilient.'
+        ],
+        category: 'powder'
+    },
+    {
+        id: 'rosemary-powder',
+        sku: 'NIV-ROS-100',
+        img: 'rosemary_powder.webp',
+        gallery: ['rosemary_powder.webp'],
+        title: 'Rosemary Powder',
+        fullName: 'NIVORGO Pure Rosemary Powder for Hair - 100g',
+        tagline: 'The Root-Reviving Herb for Hair Growth & Scalp Health',
+        price: 279,
+        mrp: 499,
+        discountRate: '44.09%',
+        sizes: [
+            { size: '100g', label: '100g (Pack of 1)', price: 279, mrp: 499, sku: 'NIV-ROS-100', discountRate: '44.09%' },
+            { size: '200g (Pack of 2)', label: '200g (Pack of 2)', price: 499, mrp: 998, sku: 'NIV-ROS-P2', discountRate: '50.00%' },
+            { size: '300g (Pack of 3)', label: '300g (Pack of 3)', price: 699, mrp: 1497, sku: 'NIV-ROS-P3', discountRate: '53.31%' }
+        ],
+        desc: 'Discover personalized botanical care with NIVORGO 100% Pure Rosemary Leaf Powder. Crafted from single-origin raw rosemary leaves, this fine powder is ideal for DIY hair-care preparations and scalp rituals, with no synthetic fillers, artificial additives, or added fragrances.',
+        longDesc: 'Discover personalized botanical care with NIVORGO 100% Pure Rosemary Leaf Powder. Crafted from single-origin raw rosemary leaves, this fine powder is ideal for DIY hair-care preparations and scalp rituals. It is free from synthetic fillers, artificial additives, and added fragrances.',
+        ingredients: ['Salvia rosmarinus (Rosemary Leaf)'],
+        ingredientsDetails: [
+            { name: 'Rosemary Leaves', benefit: 'Single-origin raw rosemary leaf powder; contains naturally occurring rosmarinic acid.' }
+        ],
+        benefits: [
+            'Traditionally used in scalp-care routines to stimulate circulation and support fuller-looking hair.',
+            'Rosmarinic acid has natural anti-inflammatory and antimicrobial properties valued in scalp care.',
+            'Antioxidants help protect hair follicles and support a healthy-feeling scalp.',
+            'Supports stronger-feeling roots and helps reduce the appearance of hair fall.',
+            'Traditionally used to support hair-care routines for hormonal hair loss.',
+            'Helps maintain natural-looking hair color and a youthful hair tone.',
+            'The calming aroma makes rosemary a refreshing addition to scalp-care rituals.'
+        ],
+        category: 'powder'
     }
 ];
 

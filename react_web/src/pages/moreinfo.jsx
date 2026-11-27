@@ -93,10 +93,12 @@ const MoreInfo = ({ products, powderProducts: powderProductsProp, addToBag, open
                             <h1 className="font-serif h1 mb-1">{product.title}</h1>
                             <p className="text-muted mb-4">{product.tagline}</p>
 
-                            <div className="d-flex align-items-center gap-2 mb-4">
-                                <span className="badge bg-success d-flex align-items-center gap-1">{product.rating} ★</span>
-                                <span className="text-muted small">({product.reviews} Verified Reviews)</span>
-                            </div>
+                            {product.rating != null && product.reviews != null && (
+                                <div className="d-flex align-items-center gap-2 mb-4">
+                                    <span className="badge bg-success d-flex align-items-center gap-1">{product.rating} ★</span>
+                                    <span className="text-muted small">({product.reviews} Verified Reviews)</span>
+                                </div>
+                            )}
 
                             <div className="pricing-box mb-4">
                                 <div className="d-flex align-items-baseline gap-3">
@@ -224,10 +226,12 @@ const MoreInfo = ({ products, powderProducts: powderProductsProp, addToBag, open
                                         <p className="text-muted" style={{ lineHeight: '2', fontSize: '1.05rem' }}>{product.longDesc}</p>
                                     </div>
 
-                                    <div className="ritual-box p-5 bg-light-subtle shadow-sm text-center" style={{ border: '2px dashed #3A4B36', borderRadius: '15px' }}>
-                                        <h4 className="font-serif mb-3">The Application Ritual</h4>
-                                        <p className="small text-muted mb-0" style={{ lineHeight: '1.8' }}>{product.usage}</p>
-                                    </div>
+                                    {product.usage && (
+                                        <div className="ritual-box p-5 bg-light-subtle shadow-sm text-center" style={{ border: '2px dashed #3A4B36', borderRadius: '15px' }}>
+                                            <h4 className="font-serif mb-3">The Application Ritual</h4>
+                                            <p className="small text-muted mb-0" style={{ lineHeight: '1.8' }}>{product.usage}</p>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 
